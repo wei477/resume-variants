@@ -57,6 +57,7 @@ export async function runExport(format: ExportFormatId, ctx: ExportContext): Pro
         sectionOrder: ctx.sectionOrder,
         job: ctx.job,
         meta: ctx.meta,
+        options: ctx.docxOptions,
       })
       return { kind: 'blob', blob, filename: exportFileName(ctx, 'docx') }
     }

@@ -1,4 +1,5 @@
 import type { JobVersion, ResumeData, SectionKey, TemplateMeta, ThemeConfig } from '@/types/resume'
+import type { DocxOptions } from './options'
 
 export type ExportFormatId =
   | 'pdf-print'
@@ -64,8 +65,18 @@ export const FORMATS: FormatSpec[] = [
     ext: 'docx',
     category: 'document',
     tagline: '可继续编辑，适合要走内部流程或需要改字的场合',
-    keeps: ['全部文字与模块层级', '条目结构、要点、超链接', 'A4 页边距、主题色、右对齐日期'],
-    limits: ['双栏/侧栏会重排为单栏', '色块、渐变、头像不保留', '分页由 Word 决定，可能与 PDF 不同'],
+    keeps: [
+      '全部文字与模块层级',
+      '条目结构、要点、超链接',
+      'A4 页边距、主题色、右对齐日期',
+      '侧栏模板的双栏与底色（无边框表格实现）',
+      '头像、横幅页眉的主色块',
+    ],
+    limits: [
+      '渐变无法用 docx 表达，按主色实色近似',
+      '分页由 Word 决定；已保证标题不孤立、单条要点不被拆到两页',
+      '侧栏版式对部分 ATS 解析不友好，可在下方切成单栏',
+    ],
     batch: true,
   },
   {
@@ -136,6 +147,8 @@ export interface ExportContext {
   job?: JobVersion | null
   meta: TemplateMeta
   templateId: string
+  /** 仅 Word 使用：版式 / 头像 / 页眉色块 */
+  docxOptions?: Partial<DocxOptions>
 }
 
 export type ExportOutcome =

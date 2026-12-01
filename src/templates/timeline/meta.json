@@ -1,0 +1,16 @@
+{
+  "id": "timeline",
+  "name": "时间轴",
+  "style": "时间轴单栏",
+  "group": "风格化",
+  "fit": "社招 / 经历连续的岗位",
+  "description": "每条经历挂在一条竖向时间轴上，起止时间与推进节奏一眼可见；适合三段以上连续经历的社招。",
+  "singlePage": false,
+  "layout": "single",
+  "asideSections": [],
+  "priority": [],
+  "header": "band",
+  "accent": "#0891b2",
+  "supportsAvatar": false,
+  "order": 9
+}

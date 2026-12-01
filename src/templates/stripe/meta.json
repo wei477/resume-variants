@@ -1,0 +1,16 @@
+{
+  "id": "stripe",
+  "name": "左侧色带",
+  "style": "色带单栏",
+  "group": "风格化",
+  "fit": "设计 / 新媒体 / 内容",
+  "description": "整页左侧一条竖向渐变色带，正文整体右移，翻页时也有连续的视觉锚点，像一本小册子。",
+  "singlePage": false,
+  "layout": "single",
+  "asideSections": [],
+  "priority": [],
+  "header": "left",
+  "accent": "#166534",
+  "supportsAvatar": false,
+  "order": 14
+}

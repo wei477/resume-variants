@@ -21,7 +21,8 @@
   --rs-font: 'PingFang SC', 'Microsoft YaHei', 'Source Han Sans SC', 'Noto Sans SC', Inter, system-ui,
     sans-serif;
   --rs-font-serif: 'Songti SC', 'SimSun', 'Source Han Serif SC', 'Noto Serif SC', Georgia, serif;
-  --rs-font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace;
+  --rs-font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, 'PingFang SC', 'Microsoft YaHei',
+    monospace;
 
   font-family: var(--rs-font);
   font-size: var(--rs-fs);
@@ -424,6 +425,47 @@
   color: color-mix(in srgb, var(--rs-accent) 80%, #000);
 }
 
+/* 侧栏里的教育 / 经历 / 项目：压成「标题 + 一行副标题」 */
+.rs-aside-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5pt;
+  font-size: calc(var(--rs-fs) * 0.9);
+}
+
+.rs-aside-entry__title {
+  font-weight: 650;
+  color: var(--rs-ink);
+  line-height: 1.35;
+}
+
+.rs-aside-entry__meta {
+  color: var(--rs-muted);
+  font-size: calc(var(--rs-fs) * 0.84);
+  line-height: 1.45;
+}
+
+.rs-aside-entry__notes {
+  margin: 1.5pt 0 0;
+  padding: 0 0 0 0.85em;
+  list-style: none;
+  color: var(--rs-muted);
+  font-size: calc(var(--rs-fs) * 0.84);
+  line-height: 1.45;
+}
+
+.rs-aside-entry__notes li {
+  position: relative;
+  margin-bottom: 0.8pt;
+}
+
+.rs-aside-entry__notes li::before {
+  content: '·';
+  position: absolute;
+  left: -0.75em;
+  opacity: 0.7;
+}
+
 /* ==========================================================================
    变体 1 · classic 经典单栏
    ========================================================================== */
@@ -482,6 +524,10 @@
   margin-top: 2pt;
 }
 
+.rs-v-sidebar .rs-head__contact > * + *::before {
+  content: none;
+}
+
 .rs-v-sidebar .rs-head__contact {
   flex-direction: column;
   gap: 2.5pt;
@@ -530,7 +576,7 @@
 }
 
 .rs-v-mono .rs-head__contact {
-  gap: 0.4em 1.4em;
+  gap: 2pt 0;
   letter-spacing: 0.02em;
 }
 
@@ -575,6 +621,12 @@
 /* ==========================================================================
    变体 4 · campus 校招一页纸
    ========================================================================== */
+.rs-v-campus {
+  /* 「一页纸」模板：段距与模块间距整体收紧，让常见内容量能压在一页内 */
+  --rs-block-gap: 4.4pt;
+  --rs-gap: 11pt;
+}
+
 .rs-v-campus .rs-head {
   border-left: 4pt solid var(--rs-accent);
   padding-left: 9pt;
@@ -768,7 +820,7 @@
 
 .rs-v-academic .rs-head__contact {
   justify-content: center;
-  gap: 0.3em 1.2em;
+  gap: 2pt 0;
   margin-top: 7pt;
   font-size: calc(var(--rs-fs) * 0.9);
 }
@@ -828,6 +880,10 @@
   margin-bottom: calc(var(--rs-gap) * 0.7);
 }
 
+.rs-v-compact .rs-head__contact > * + *::before {
+  content: none;
+}
+
 .rs-v-compact .rs-head__contact {
   flex-direction: column;
   align-items: flex-end;
@@ -875,6 +931,600 @@
 
 .rs-v-compact .rs-skill-row {
   margin-bottom: 1.6pt;
+}
+
+/* ==========================================================================
+   变体 9 · timeline 时间轴（页眉为通栏浅色块，正文挂在竖轴上）
+   ========================================================================== */
+.rs-v-timeline {
+  --rs-block-gap: 7pt;
+}
+
+.rs-v-timeline .rs-head {
+  background: color-mix(in srgb, var(--rs-accent) 7%, #fff);
+  border-bottom: 2pt solid var(--rs-accent);
+  margin: calc(var(--rs-margin) * -1) calc(var(--rs-margin) * -1) 0;
+  padding: calc(var(--rs-margin) * 0.8) var(--rs-margin) calc(var(--rs-margin) * 0.6);
+}
+
+.rs-v-timeline .rs-head__name {
+  font-size: calc(var(--rs-fs) * 2.2);
+  letter-spacing: 0.01em;
+}
+
+.rs-v-timeline .rs-head__title {
+  color: color-mix(in srgb, var(--rs-accent) 80%, #000);
+  font-size: calc(var(--rs-fs) * 0.94);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-top: 4pt;
+}
+
+.rs-v-timeline .rs-head__contact {
+  margin-top: 7pt;
+  font-size: calc(var(--rs-fs) * 0.88);
+}
+
+.rs-v-timeline .rs-main {
+  position: relative;
+  padding-left: 6mm;
+}
+
+/* 整页一根竖轴，从第一条经历延伸到页底（而不是每条经历各自一段） */
+.rs-v-timeline .rs-main::before {
+  content: '';
+  position: absolute;
+  left: 1.3mm;
+  top: 1.5mm;
+  bottom: 2mm;
+  width: 0.8px;
+  background: color-mix(in srgb, var(--rs-accent) 32%, var(--rs-rule));
+  /* 内容结束后不要留一条硬邦邦的尾巴，末端淡出 */
+  mask-image: linear-gradient(to bottom, #000 0, #000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 93%, transparent 100%);
+}
+
+.rs-v-timeline .rs-entry {
+  position: relative;
+}
+
+/* 圆点压在竖轴上，白底描边盖住轴线 */
+.rs-v-timeline .rs-entry::before {
+  content: '';
+  position: absolute;
+  left: -5.9mm;
+  top: 0.32em;
+  width: 2.4mm;
+  height: 2.4mm;
+  border-radius: 50%;
+  background: #fff;
+  border: 1pt solid var(--rs-accent);
+  box-sizing: border-box;
+}
+
+.rs-v-timeline .rs-sec-title {
+  font-size: calc(var(--rs-fs) * 0.9);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rs-muted);
+  border-bottom: 0.8px solid var(--rs-rule);
+  padding-bottom: 3pt;
+}
+
+.rs-v-timeline .rs-sec-title::before {
+  content: '';
+  width: 3pt;
+  height: 3pt;
+  border-radius: 50%;
+  background: var(--rs-accent);
+  flex: none;
+}
+
+.rs-v-timeline .rs-bullet::before {
+  width: 3.4pt;
+  height: 1.2pt;
+  border-radius: 0.6pt;
+  top: 0.64em;
+}
+
+/* ==========================================================================
+   变体 10 · card 卡片分块
+   ========================================================================== */
+.rs-v-card .rs-head {
+  background: color-mix(in srgb, var(--rs-accent) 7%, #fff);
+  border: 0.6px solid color-mix(in srgb, var(--rs-accent) 20%, transparent);
+  border-radius: 6pt;
+  padding: 9pt 11pt;
+}
+
+.rs-v-card .rs-head__name {
+  font-size: calc(var(--rs-fs) * 2);
+  letter-spacing: 0.02em;
+}
+
+.rs-v-card .rs-head__contact {
+  margin-top: 6pt;
+}
+
+.rs-v-card .rs-sec-title {
+  display: flex;
+  width: fit-content;
+  background: var(--rs-accent);
+  color: #fff;
+  border-radius: 3pt;
+  padding: 2.5pt 9pt;
+  font-size: calc(var(--rs-fs) * 0.95);
+  letter-spacing: 0.08em;
+  margin-bottom: calc(var(--rs-block-gap) * 1.25);
+}
+
+.rs-v-card .rs-sec-title__cont {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.rs-v-card .rs-entry {
+  background: #fbfbfd;
+  border: 0.6px solid var(--rs-rule);
+  border-left: 2.4pt solid color-mix(in srgb, var(--rs-accent) 55%, transparent);
+  border-radius: 4pt;
+  padding: 5pt 8pt;
+  margin-bottom: calc(var(--rs-block-gap) * 1.15);
+}
+
+.rs-v-card .rs-summary {
+  background: #fbfbfd;
+  border: 0.6px solid var(--rs-rule);
+  border-radius: 4pt;
+  padding: 6pt 8pt;
+}
+
+.rs-v-card .rs-bullet::before {
+  width: 2.8pt;
+  height: 2.8pt;
+  top: 0.66em;
+}
+
+/* ==========================================================================
+   变体 11 · europass 欧标表格
+   ========================================================================== */
+.rs-v-europass {
+  --rs-muted: #4b5563;
+  --rs-rule: #d3dae3;
+}
+
+.rs-v-europass .rs-head {
+  border-bottom: 1.2pt solid var(--rs-accent);
+  padding-bottom: 7pt;
+}
+
+.rs-v-europass .rs-head__name {
+  font-size: calc(var(--rs-fs) * 2);
+}
+
+.rs-v-europass .rs-head__title {
+  color: var(--rs-ink);
+  font-size: calc(var(--rs-fs) * 0.94);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.rs-v-europass .rs-sec-title {
+  background: color-mix(in srgb, var(--rs-accent) 9%, #fff);
+  border-left: 3pt solid var(--rs-accent);
+  border-bottom: none;
+  padding: 3pt 8pt;
+  font-size: calc(var(--rs-fs) * 0.93);
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, var(--rs-accent) 82%, #000);
+  margin-bottom: calc(var(--rs-block-gap) * 1.05);
+}
+
+/* 左列时间、右列机构与内容，中间一条细线 */
+.rs-v-europass .rs-entry {
+  position: relative;
+  padding-bottom: 4pt;
+  border-bottom: 0.5px solid color-mix(in srgb, var(--rs-rule) 72%, transparent);
+}
+
+.rs-v-europass .rs-entry::before {
+  content: '';
+  position: absolute;
+  left: 36mm;
+  top: 0;
+  bottom: 5pt;
+  width: 0.7px;
+  background: color-mix(in srgb, var(--rs-rule) 80%, #94a3b8);
+}
+
+.rs-v-europass .rs-entry__head {
+  display: grid;
+  grid-template-columns: 33mm minmax(0, 1fr);
+  column-gap: 5mm;
+  align-items: baseline;
+}
+
+.rs-v-europass .rs-entry__left {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.rs-v-europass .rs-entry__date {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: left;
+  margin-right: 0;
+  color: var(--rs-ink);
+  font-size: calc(var(--rs-fs) * 0.84);
+  white-space: nowrap;
+}
+
+.rs-v-europass .rs-entry__sub,
+.rs-v-europass .rs-bullets,
+.rs-v-europass .rs-stack,
+.rs-v-europass .rs-entry > .rs-link {
+  margin-left: 38mm;
+}
+
+.rs-v-europass .rs-link {
+  max-width: 40%;
+}
+
+.rs-v-europass .rs-row {
+  border-bottom: 0.5px solid color-mix(in srgb, var(--rs-rule) 60%, transparent);
+  padding-bottom: 2pt;
+}
+
+/* ==========================================================================
+   变体 12 · bold 大字报
+   ========================================================================== */
+.rs-v-bold {
+  --rs-block-gap: 7pt;
+}
+
+.rs-v-bold .rs-head {
+  border-bottom: 3.2pt solid var(--rs-accent);
+  padding-bottom: 7pt;
+}
+
+.rs-v-bold .rs-head__name {
+  font-size: calc(var(--rs-fs) * 3.05);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.rs-v-bold .rs-head__title {
+  color: var(--rs-ink);
+  font-size: calc(var(--rs-fs) * 1.02);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-top: 7pt;
+}
+
+.rs-v-bold .rs-head__contact {
+  margin-top: 6pt;
+  font-size: calc(var(--rs-fs) * 0.88);
+}
+
+.rs-v-bold .rs-sec-title {
+  font-size: calc(var(--rs-fs) * 1.28);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  border-bottom: 1.6pt solid var(--rs-ink);
+  padding-bottom: 2pt;
+  margin-bottom: calc(var(--rs-block-gap) * 1.1);
+}
+
+.rs-v-bold .rs-entry__org {
+  font-size: calc(var(--rs-fs) * 1.1);
+  font-weight: 700;
+}
+
+.rs-v-bold .rs-bullet::before {
+  width: 2.6pt;
+  height: 2.6pt;
+  border-radius: 0;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   变体 13 · dual 对称双栏（左侧教育 / 技能，右侧经历 / 项目）
+   ========================================================================== */
+.rs-v-dual {
+  --rs-block-gap: 5pt;
+  --rs-gap: 12pt;
+}
+
+.rs-v-dual .rs-head {
+  background: color-mix(in srgb, var(--rs-accent) 10%, #fff);
+  border-bottom: 2.2pt solid var(--rs-accent);
+  margin: calc(var(--rs-margin) * -1) calc(var(--rs-margin) * -1) 0;
+  padding: calc(var(--rs-margin) * 0.68) var(--rs-margin) calc(var(--rs-margin) * 0.52);
+}
+
+.rs-v-dual .rs-head__name {
+  font-size: calc(var(--rs-fs) * 2);
+  letter-spacing: 0.04em;
+}
+
+.rs-v-dual .rs-head__title {
+  color: color-mix(in srgb, var(--rs-accent) 78%, #000);
+  font-size: calc(var(--rs-fs) * 0.92);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-top: 3pt;
+}
+
+.rs-v-dual .rs-head__contact {
+  margin-top: 6pt;
+  font-size: calc(var(--rs-fs) * 0.88);
+}
+
+.rs-v-dual .rs-aside {
+  border-right: 0.6px solid var(--rs-rule);
+  padding-right: 5mm;
+}
+
+.rs-v-dual .rs-main {
+  padding-left: 1mm;
+}
+
+.rs-v-dual .rs-sec-title {
+  font-size: calc(var(--rs-fs) * 0.9);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 1pt solid var(--rs-rule);
+  padding-bottom: 3pt;
+}
+
+.rs-v-dual .rs-aside .rs-sec-title {
+  color: var(--rs-accent);
+  border-bottom-color: color-mix(in srgb, var(--rs-accent) 35%, transparent);
+}
+
+.rs-v-dual .rs-aside-label {
+  font-size: calc(var(--rs-fs) * 0.82);
+  letter-spacing: 0.12em;
+}
+
+.rs-v-dual .rs-bullet {
+  padding-left: 0.95em;
+}
+
+.rs-v-dual .rs-entry__date {
+  font-size: calc(var(--rs-fs) * 0.84);
+}
+
+/* 窄栏里右浮动会和 chips 抢位置：技术栈在上、链接单独一行在下方 */
+.rs-v-dual .rs-entry__sub {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.rs-v-dual .rs-stack {
+  order: 1;
+  padding-top: 0;
+}
+
+.rs-v-dual .rs-link {
+  order: 2;
+  float: none;
+  max-width: 100%;
+  margin: 1pt 0 0;
+  text-align: left;
+}
+
+/* ==========================================================================
+   变体 14 · stripe 左侧色带
+   ========================================================================== */
+.rs-page.rs-v-stripe::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8mm;
+  background: linear-gradient(
+    180deg,
+    var(--rs-accent) 0%,
+    color-mix(in srgb, var(--rs-accent) 42%, #111827) 100%
+  );
+}
+
+.rs-v-stripe .rs-head {
+  border-bottom: 1.2pt solid var(--rs-rule);
+  padding-bottom: 8pt;
+}
+
+.rs-v-stripe .rs-head__name {
+  font-size: calc(var(--rs-fs) * 2.35);
+  letter-spacing: 0.02em;
+}
+
+.rs-v-stripe .rs-head__title {
+  color: var(--rs-accent);
+  font-size: calc(var(--rs-fs) * 0.92);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 5pt;
+}
+
+.rs-v-stripe .rs-sec-title {
+  font-size: calc(var(--rs-fs) * 0.94);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rs-muted);
+  border-bottom: 0.8px solid var(--rs-rule);
+  padding-bottom: 3pt;
+}
+
+.rs-v-stripe .rs-sec-title::before {
+  content: '';
+  width: 10pt;
+  height: 1.6pt;
+  background: var(--rs-accent);
+  flex: none;
+}
+
+.rs-v-stripe .rs-bullet::before {
+  background: color-mix(in srgb, var(--rs-accent) 80%, #000);
+}
+
+/* ==========================================================================
+   变体 15 · dark 深色侧栏
+   ========================================================================== */
+.rs-v-dark .rs-aside {
+  margin: calc(var(--rs-margin) * -1) calc(var(--rs-margin) * -1) calc(var(--rs-margin) * -1) 0;
+  padding: var(--rs-margin) calc(var(--rs-margin) * 0.7);
+  background: #111827;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.rs-v-dark .rs-head {
+  border-bottom: 2pt solid var(--rs-accent);
+  padding-bottom: 7pt;
+}
+
+.rs-v-dark .rs-head__name {
+  font-size: calc(var(--rs-fs) * 2.1);
+  letter-spacing: 0.02em;
+}
+
+.rs-v-dark .rs-aside-label {
+  color: #fff;
+  border-bottom-color: rgba(255, 255, 255, 0.26);
+  letter-spacing: 0.16em;
+}
+
+.rs-v-dark .rs-aside-contact {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.rs-v-dark .rs-aside-contact b {
+  color: #fff;
+}
+
+.rs-v-dark .rs-aside-skills__group {
+  color: #fff;
+}
+
+.rs-v-dark .rs-aside-skills__items {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.rs-v-dark .rs-aside-chip {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.rs-v-dark .rs-aside .rs-row__main {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.rs-v-dark .rs-aside .rs-row__meta {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.rs-v-dark .rs-aside-entry__title {
+  color: #fff;
+}
+
+.rs-v-dark .rs-aside-entry__meta,
+.rs-v-dark .rs-aside-entry__notes {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.rs-v-dark .rs-sec-title {
+  font-size: calc(var(--rs-fs) * 0.96);
+  letter-spacing: 0.1em;
+  color: var(--rs-accent);
+  border-bottom: 1.2pt solid color-mix(in srgb, var(--rs-accent) 32%, transparent);
+  padding-bottom: 3pt;
+}
+
+.rs-v-dark .rs-bullet::before {
+  background: var(--rs-accent);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   变体 16 · quote 引文式
+   ========================================================================== */
+.rs-v-quote {
+  --rs-block-gap: 6pt;
+}
+
+.rs-v-quote .rs-head {
+  border-bottom: 0.8px solid var(--rs-rule);
+  padding-bottom: 9pt;
+}
+
+.rs-v-quote .rs-head__name {
+  font-size: calc(var(--rs-fs) * 2.1);
+  letter-spacing: 0.06em;
+}
+
+.rs-v-quote .rs-head__title {
+  color: var(--rs-muted);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-size: calc(var(--rs-fs) * 0.88);
+}
+
+.rs-v-quote .rs-summary {
+  position: relative;
+  padding: 3pt 0 3pt 13pt;
+  border-left: 3pt solid var(--rs-accent);
+  font-size: calc(var(--rs-fs) * 1.04);
+  color: #2b3440;
+  text-align: left;
+}
+
+.rs-v-quote .rs-summary::before {
+  content: '';
+  position: absolute;
+  left: -3pt;
+  top: 0;
+  bottom: 0;
+  width: 3pt;
+  background: var(--rs-accent);
+}
+
+.rs-v-quote .rs-sec-title {
+  font-size: calc(var(--rs-fs) * 0.86);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rs-ink);
+  border-top: 1.4pt solid var(--rs-ink);
+  border-bottom: 0.6px solid var(--rs-rule);
+  padding: 4pt 0 3pt;
+  margin-bottom: calc(var(--rs-block-gap) * 1.2);
+}
+
+.rs-v-quote .rs-sec-title--first {
+  border-top: none;
+  padding-top: 0;
+}
+
+.rs-v-quote .rs-entry__org {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.rs-v-quote .rs-bullet::before {
+  width: 1.2pt;
+  height: 1.2pt;
+  border-radius: 50%;
+  opacity: 0.9;
+  top: 0.7em;
 }
 
 /* ---------- 测量层（不可见，仅用于取高度） ---------- */

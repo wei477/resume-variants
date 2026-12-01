@@ -1,0 +1,23 @@
+{
+  "id": "dual",
+  "name": "对称双栏",
+  "style": "左右等宽双栏",
+  "group": "带侧栏 / 多栏",
+  "fit": "应届 / 转行 / 两栏信息均衡",
+  "description": "左右等宽：左栏放教育、技能与证书，右栏放经历与项目；两栏信息量接近时不显得头重脚轻。",
+  "singlePage": false,
+  "layout": "aside-left",
+  "asideSections": [
+    "summary",
+    "education",
+    "skills",
+    "certificates",
+    "awards"
+  ],
+  "priority": [],
+  "header": "band",
+  "accent": "#b45309",
+  "supportsAvatar": false,
+  "asideWidth": 82,
+  "order": 13
+}

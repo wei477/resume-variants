@@ -43,22 +43,28 @@ export function sectionHasContent(data: ResumeData, key: SectionKey): boolean {
 }
 
 /**
- * 决定渲染顺序：模板 priority 模块优先，其余按用户拖拽顺序。
- * 再按模板布局拆成主栏 / 侧栏。
+ * 生效的模块顺序：模板 priority 模块优先，其余按用户拖拽顺序。
+ * 与布局无关，线性格式（Word / Markdown / TXT）也复用它，保证「换了模板顺序也对」。
+ */
+export function orderedSections(data: ResumeData, meta: TemplateMeta, order: SectionKey[]): SectionKey[] {
+  const priority = meta.priority ?? []
+  const ordered = [
+    ...priority.filter((k) => order.includes(k) || sectionHasContent(data, k)),
+    ...order.filter((k) => !priority.includes(k)),
+  ].filter((k, i, arr) => arr.indexOf(k) === i)
+  return ordered.filter((k) => sectionHasContent(data, k))
+}
+
+/**
+ * 决定渲染顺序并拆成主栏 / 侧栏。
  */
 export function resolveSections(
   data: ResumeData,
   meta: TemplateMeta,
   order: SectionKey[],
 ): { main: SectionKey[]; aside: SectionKey[] } {
-  const priority = meta.priority ?? []
   const asideKeys = meta.layout === 'single' ? [] : (meta.asideSections ?? [])
-  const ordered = [
-    ...priority.filter((k) => order.includes(k) || sectionHasContent(data, k)),
-    ...order.filter((k) => !priority.includes(k)),
-  ].filter((k, i, arr) => arr.indexOf(k) === i)
-
-  const visible = ordered.filter((k) => sectionHasContent(data, k))
+  const visible = orderedSections(data, meta, order)
   return {
     main: visible.filter((k) => !asideKeys.includes(k)),
     aside: visible.filter((k) => asideKeys.includes(k)),

@@ -1,0 +1,16 @@
+{
+  "id": "card",
+  "name": "卡片分块",
+  "style": "卡片式",
+  "group": "风格化",
+  "fit": "产品 / 运营 / 设计",
+  "description": "每段经历、每个项目是一张独立卡片，模块标题做成色块胶囊，扫读时边界清楚、不串行。",
+  "singlePage": false,
+  "layout": "single",
+  "asideSections": [],
+  "priority": [],
+  "header": "left",
+  "accent": "#7c3aed",
+  "supportsAvatar": false,
+  "order": 10
+}

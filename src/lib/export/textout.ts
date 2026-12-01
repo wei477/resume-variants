@@ -86,8 +86,7 @@ export function toMarkdown({ data, sectionOrder, job }: TextBuildOptions): strin
     }
   }
 
-  out.push('', '---', '', '_由「简历分身」导出，Markdown 版本不含颜色与分栏等排版信息。_')
-  return out.join('\n').replace(/\n{3,}/g, '\n\n')
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()
 }
 
 /**

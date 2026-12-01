@@ -2,7 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { createPortal } from 'react-dom'
 import type { JobVersion, ResumeData, SectionKey, TemplateMeta, ThemeConfig } from '@/types/resume'
 import { buildBlocks, resolveSections, type Block } from './blocks'
-import { ASIDE_LABELS, langOf } from '@/lib/labels'
+import { ASIDE_LABELS, langOf, sectionLabel } from '@/lib/labels'
+import { dateRange } from '@/lib/utils'
 import { BlockView } from './BlockView'
 
 const MM_PX = 96 / 25.4
@@ -40,7 +41,8 @@ interface PaginateInput {
   /** 块自身高度，用于判断是否放得下 */
   raws: Map<string, number>
   contentH: number
-  headerH: number
+  /** 首块之前（页眉、横幅）实际占掉的高度，作为第一页的起始游标 */
+  startOffset: number
 }
 
 /**
@@ -50,11 +52,12 @@ interface PaginateInput {
  * 2. 条目（一段经历 / 一个项目）不跨页截断；
  * 3. 跨页续接的模块，在新页补一个「（续）」标题。
  */
-function paginate({ blocks, advances, raws, contentH, headerH }: PaginateInput): Block[][] {
+function paginate({ blocks, advances, raws, contentH, startOffset }: PaginateInput): Block[][] {
   const pages: Block[][] = []
   let cur: Block[] = []
-  let used = 0
-  let cap = Math.max(contentH - headerH, contentH * 0.3)
+  // 第一页的可用高度要扣掉页眉；用「起始游标」表达，避免负外边距的横幅被重复计算
+  let used = Math.max(0, Math.min(startOffset, contentH * 0.7))
+  let cap = contentH
   let openSection: SectionKey | null = null
 
   const flush = () => {
@@ -77,8 +80,8 @@ function paginate({ blocks, advances, raws, contentH, headerH }: PaginateInput):
     if (b.kind === 'title') {
       const next = blocks[i + 1]
       const nextRaw = next ? (raws.get(next.id) ?? 0) : 0
-      // 标题 + 下一块必须同页，避免标题孤立在页尾
-      if (cur.length > 0 && used + raw + nextRaw > cap) flush()
+      // 标题 + 下一块必须同页（adv 已含标题后面的间距）
+      if (cur.length > 0 && used + adv + nextRaw > cap) flush()
       cur.push(b)
       used += adv
       openSection = b.section
@@ -202,20 +205,64 @@ function AsideBlock({ data, keys }: { data: ResumeData; keys: SectionKey[] }) {
             </section>
           )
         }
-        // 其余模块（简介 / 教育 / 经历 / 项目）在侧栏以紧凑段落呈现
-        const text =
-          key === 'summary'
-            ? data.summary
-            : key === 'education'
-              ? data.education.map((e) => [e.school, e.major].filter(Boolean).join(' ')).join('；')
+        // 教育 / 经历 / 项目：侧栏里压成「标题 + 一行副标题」，不再拼成一句话
+        if (key === 'education' || key === 'experience' || key === 'projects') {
+          const rows =
+            key === 'education'
+              ? data.education.map((e) => ({
+                  id: e.id,
+                  title: e.school,
+                  sub: [e.degree, e.major].filter(Boolean).join(' · '),
+                  date: dateRange(e.start, e.end, lang),
+                  notes: e.highlights.filter(Boolean),
+                }))
               : key === 'experience'
-                ? data.experience.map((e) => [e.company, e.role].filter(Boolean).join(' ')).join('；')
-                : data.projects.map((p) => p.name).join('；')
-        if (!text) return null
+                ? data.experience.map((e) => ({
+                    id: e.id,
+                    title: e.company,
+                    sub: e.role,
+                    date: dateRange(e.start, e.end, lang),
+                    notes: [] as string[],
+                  }))
+                : data.projects.map((p) => ({
+                    id: p.id,
+                    title: p.name,
+                    sub: p.role,
+                    date: dateRange(p.start, p.end, lang),
+                    notes: [] as string[],
+                  }))
+
+          if (!rows.some((r) => r.title || r.sub)) return null
+          return (
+            <section className="rs-aside-section" key={key} data-section={key}>
+              <h2 className="rs-aside-label">{sectionLabel(key, lang)}</h2>
+              <div className="rs-aside-entries">
+                {rows.map((r) => (
+                  <div className="rs-aside-entry" key={r.id}>
+                    {r.title && <div className="rs-aside-entry__title">{r.title}</div>}
+                    {(r.sub || r.date) && (
+                      <div className="rs-aside-entry__meta">{[r.sub, r.date].filter(Boolean).join(' · ')}</div>
+                    )}
+                    {r.notes.length > 0 && (
+                      <ul className="rs-aside-entry__notes">
+                        {r.notes.map((n, i) => (
+                          <li key={i}>{n}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        // 简介：一段文字
+        if (!data.summary.trim()) return null
         return (
           <section className="rs-aside-section" key={key} data-section={key}>
-            <h2 className="rs-aside-label">{L.summary}</h2>
-            <div className="rs-aside-contact">{text}</div>
+            <h2 className="rs-aside-label">{sectionLabel(key, lang)}</h2>
+            <div className="rs-aside-contact">{data.summary}</div>
           </section>
         )
       })}
@@ -262,8 +309,12 @@ export function ResumeDoc({ data, theme, sectionOrder, meta, job, onLayout }: Te
     if (!stage) return
     // 留 2px 余量，避免取整/浮点导致内容顶出页面
     const contentH = (PAGE_H_MM - 2 * theme.margin) * MM_PX - 2
-    const els = Array.from(stage.querySelectorAll<HTMLElement>('[data-bid]'))
-    const tops = els.map((el) => el.offsetTop)
+    // 只量主栏：侧栏块与主栏并排，混在一起会把游标算乱
+    const mainEl = stage.querySelector<HTMLElement>('.rs-main')
+    const els = Array.from((mainEl ?? stage).querySelectorAll<HTMLElement>('[data-bid]'))
+    const pageEl = stage.querySelector<HTMLElement>('.rs-page')
+    const pageTop = pageEl?.getBoundingClientRect().top ?? 0
+    const tops = els.map((el) => el.getBoundingClientRect().top - pageTop)
     const advances = new Map<string, number>()
     const raws = new Map<string, number>()
 
@@ -274,28 +325,25 @@ export function ResumeDoc({ data, theme, sectionOrder, meta, job, onLayout }: Te
       // 与下一个块的顶部距离 = 真实占用（已含外边距塌陷后的间距）
       const adv = i < els.length - 1 ? Math.max(0, tops[i + 1] - tops[i]) : h
       advances.set(id, adv)
-      raws.set(id, i < els.length - 1 ? Math.max(h, adv) : h + mb)
+      // raw 只放块自身高度：间距已经包含在 adv 里，重复计入会让每页少放一个块
+      raws.set(id, h + (i === els.length - 1 ? mb : 0))
     })
 
-    let headerH = 0
-    const hEl = headerRef.current
-    if (hEl) {
-      const cs = getComputedStyle(hEl)
-      headerH = hEl.getBoundingClientRect().height + (parseFloat(cs.marginBottom) || 0)
-    }
+    // 首块之前被页眉 / 横幅占掉的高度：直接量，不再猜
+    const startOffset = tops.length ? Math.max(0, tops[0] - theme.margin * MM_PX) : 0
 
-    const next = paginate({ blocks, advances, raws, contentH, headerH })
+    const next = paginate({ blocks, advances, raws, contentH, startOffset })
     setPages(next)
 
     const usedOf = (list: Block[]) => list.reduce((a, b) => a + (advances.get(b.id) ?? 0), 0)
     const lastPage = next[next.length - 1] ?? []
-    const lastCap = next.length === 1 ? Math.max(contentH - headerH, contentH * 0.3) : contentH
+    const lastCap = next.length === 1 ? Math.max(contentH - startOffset, contentH * 0.3) : contentH
     const lastPageFill = lastCap > 0 ? Math.min(1, usedOf(lastPage) / lastCap) : 1
 
-    const total = [...advances.values()].reduce((a, b) => a + b, 0) + headerH
+    const total = [...advances.values()].reduce((a, b) => a + b, 0) + startOffset
     const fitScale = total > 0 ? Math.min(1, contentH / total) : 1
     layoutCb.current?.({ pages: next.length, fitScale, lastPageFill })
-  }, [blocks, theme.margin, headerInMain])
+  }, [blocks, theme.margin])
 
   useLayoutEffect(() => {
     layout()

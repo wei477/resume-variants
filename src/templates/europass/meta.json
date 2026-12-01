@@ -1,0 +1,16 @@
+{
+  "id": "europass",
+  "name": "欧标表格",
+  "style": "表格式（Europass 风）",
+  "group": "通用与 ATS 友好",
+  "fit": "欧洲 / 外企 / 海外投递",
+  "description": "左侧固定宽度的时间栏、右侧机构与内容，中间一条细线，接近 Europass 与欧洲高校的通行版式。",
+  "singlePage": false,
+  "layout": "single",
+  "asideSections": [],
+  "priority": [],
+  "header": "left",
+  "accent": "#003399",
+  "supportsAvatar": false,
+  "order": 11
+}

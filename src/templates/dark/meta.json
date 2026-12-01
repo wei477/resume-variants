@@ -1,0 +1,21 @@
+{
+  "id": "dark",
+  "name": "深色侧栏",
+  "style": "深色侧栏双栏",
+  "group": "带侧栏 / 多栏",
+  "fit": "设计 / 产品 / 新媒体",
+  "description": "右侧深色侧栏配白字，主栏保持白底；对比强、层次清楚，屏幕阅读和打印都成立。",
+  "singlePage": false,
+  "layout": "aside-right",
+  "asideSections": [
+    "skills",
+    "certificates",
+    "awards"
+  ],
+  "priority": [],
+  "header": "left",
+  "accent": "#0f172a",
+  "supportsAvatar": false,
+  "asideWidth": 60,
+  "order": 15
+}

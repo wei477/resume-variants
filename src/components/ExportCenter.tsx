@@ -6,7 +6,8 @@ import { printNodes } from '@/lib/print'
 import { FORMATS, type ExportFormatId } from '@/lib/export/formats'
 import { dataFileName, exportFileName, runExport } from '@/lib/export'
 import { downloadBlob } from '@/lib/utils'
-import { Button, Icon, Modal, toast } from '@/components/ui'
+import { DEFAULT_DOCX_OPTIONS, type DocxOptions } from '@/lib/export/options'
+import { Button, Icon, Modal, Segmented, Switch, toast } from '@/components/ui'
 import { cx } from '@/lib/utils'
 
 const CATEGORY_LABEL: Record<string, string> = {
@@ -45,14 +46,15 @@ export function ExportCenter({
 
   const [picked, setPicked] = useState<ExportFormatId>('pdf-print')
   const [busy, setBusy] = useState(false)
+  const [docxOpt, setDocxOpt] = useState<DocxOptions>(DEFAULT_DOCX_OPTIONS)
 
   const { meta } = getTemplate(templateId)
   const job = jobs.find((j) => j.id === activeJobId) ?? null
   const spec = FORMATS.find((f) => f.id === picked)!
 
   const ctx = useMemo(
-    () => ({ data, theme, sectionOrder: order, job, meta, templateId }),
-    [data, theme, order, job, meta, templateId],
+    () => ({ data, theme, sectionOrder: order, job, meta, templateId, docxOptions: docxOpt }),
+    [data, theme, order, job, meta, templateId, docxOpt],
   )
 
   const filename =
@@ -189,6 +191,55 @@ export function ExportCenter({
               </ul>
             </div>
           </div>
+
+          {picked === 'docx' && (
+            <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2.5">
+              <p className="flex items-center gap-1 text-[10.5px] font-semibold text-slate-600">
+                <Icon name="settings" className="h-3 w-3 text-slate-400" />
+                排版选项
+                <span className="font-normal text-slate-400">改动立即影响导出结果</span>
+              </p>
+
+              <div className="mt-2 flex flex-wrap items-start gap-x-6 gap-y-2.5">
+                {meta.layout !== 'single' && (
+                  <div>
+                    <p className="mb-1 text-[10.5px] text-slate-500">版式</p>
+                    <Segmented
+                      value={docxOpt.layout}
+                      onChange={(v) => setDocxOpt({ ...docxOpt, layout: v })}
+                      options={[
+                        { value: 'template', label: '保留侧栏' },
+                        { value: 'single', label: '单栏（ATS）' },
+                      ]}
+                    />
+                  </div>
+                )}
+
+                {data.basics.avatar && (
+                  <Switch
+                    checked={docxOpt.avatar}
+                    onChange={(v) => setDocxOpt({ ...docxOpt, avatar: v })}
+                    label="嵌入头像"
+                  />
+                )}
+
+                {(meta.header === 'band' || meta.header === 'aside') && meta.id !== 'academic' && (
+                  <Switch
+                    checked={docxOpt.band}
+                    onChange={(v) => setDocxOpt({ ...docxOpt, band: v })}
+                    label="页眉主色块"
+                  />
+                )}
+              </div>
+
+              <p className="mt-2 text-[10px] leading-relaxed text-slate-400">
+                {docxOpt.layout === 'template' && meta.layout !== 'single'
+                  ? '侧栏用无边框表格实现，跨页时两栏各自续排；部分老版 ATS 读表格会串行，投递前建议同时留一份单栏。'
+                  : '单栏对招聘系统解析最稳，代价是没有侧栏与分栏视觉。'}
+                {meta.id === 'creative' && docxOpt.band ? ' 该模板页眉是渐变，Word 里用主色实色近似。' : ''}
+              </p>
+            </div>
+          )}
 
           <div className="mt-3.5 flex items-center gap-2 border-t border-slate-100 pt-3">
             <Button variant="primary" icon={spec.id === 'pdf-print' ? 'print' : 'download'} loading={busy} onClick={doExport}>

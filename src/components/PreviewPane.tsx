@@ -159,8 +159,8 @@ export function PreviewPane({
 
   const scale = zoom === 'fit' ? Math.min(1, (avail - 56) / PAGE_W) : zoom
   const overflow = info.pages > 1
-  // 方案 v2 第 6 节：压缩下限以纸面字号不低于 9 磅为准
-  const MIN_PT = 9
+  // 压缩下限：纸面字号不低于 8.5 磅（再小打印就难读了）
+  const MIN_PT = 8.5
   const minScale = Math.min(1, Math.max(0.5, MIN_PT / theme.fontSize))
   // 留 0.5% 容差：刚好卡在下限时不再提供「压到一页」，避免点了没反应
   const hitFloor = info.fitScale < minScale - 0.005

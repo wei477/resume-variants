@@ -1,0 +1,16 @@
+{
+  "id": "bold",
+  "name": "大字报",
+  "style": "强视觉单栏",
+  "group": "风格化",
+  "fit": "市场 / 品牌 / 创意",
+  "description": "名字放到近 32 磅，模块标题加粗加重、配粗线分隔；内容不多时最有冲击力，投创意岗。",
+  "singlePage": false,
+  "layout": "single",
+  "asideSections": [],
+  "priority": [],
+  "header": "left",
+  "accent": "#dc2626",
+  "supportsAvatar": false,
+  "order": 12
+}

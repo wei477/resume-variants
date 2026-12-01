@@ -1,0 +1,16 @@
+{
+  "id": "quote",
+  "name": "引文式",
+  "style": "引文式单栏",
+  "group": "风格化",
+  "fit": "咨询 / 研究 / 内容",
+  "description": "个人简介做成引文块，模块标题上下双线、字距拉开，整体像一份简报。",
+  "singlePage": false,
+  "layout": "single",
+  "asideSections": [],
+  "priority": [],
+  "header": "left",
+  "accent": "#9a3412",
+  "supportsAvatar": false,
+  "order": 16
+}
