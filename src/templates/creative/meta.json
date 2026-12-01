@@ -1,0 +1,16 @@
+{
+  "id": "creative",
+  "name": "设计创意",
+  "style": "设计 / 创意型",
+  "group": "风格化",
+  "fit": "设计 / 新媒体 / 品牌",
+  "description": "渐变色块页眉配圆形头像，模块标题带色条与浅底，视觉记忆点强，适合作品集型岗位。",
+  "singlePage": false,
+  "layout": "single",
+  "asideSections": [],
+  "priority": [],
+  "header": "band",
+  "accent": "#db2777",
+  "supportsAvatar": true,
+  "order": 6
+}

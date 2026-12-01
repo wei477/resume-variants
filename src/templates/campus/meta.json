@@ -1,0 +1,18 @@
+{
+  "id": "campus",
+  "name": "校招一页纸",
+  "style": "校招一页纸",
+  "group": "按岗位优化",
+  "fit": "应届生 / 实习投递",
+  "description": "教育经历自动提前，行距收紧压在一页内；奖学金、竞赛与课程可放在同一屏，方便 HR 快速读完。",
+  "singlePage": true,
+  "layout": "single",
+  "asideSections": [],
+  "priority": [
+    "education"
+  ],
+  "header": "left",
+  "accent": "#2563eb",
+  "supportsAvatar": false,
+  "order": 4
+}

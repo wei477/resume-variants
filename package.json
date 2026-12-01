@@ -1,0 +1,46 @@
+{
+  "name": "resume-variants",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "简历分身 Resume Variants —— 填一次资料，生成多份不同模板、不同岗位的简历。纯浏览器运行，可导出 PDF / Word / HTML / Markdown。",
+  "scripts": {
+    "assets": "node scripts/prepare-assets.mjs",
+    "predev": "node scripts/prepare-assets.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/prepare-assets.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "ai": "node server/index.mjs",
+    "font": "python scripts/build-font-subset.py node_modules/@expo-google-fonts/noto-sans-sc/400Regular/NotoSansSC_400Regular.ttf public/fonts/resume-text-cjk.ttf"
+  },
+  "dependencies": {
+    "docx": "^9.16.2",
+    "html-to-image": "^1.11.13",
+    "jspdf": "^3.0.1",
+    "jszip": "^3.10.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.54.2",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@expo-google-fonts/noto-sans-sc": "^0.4.4",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "pdf-parse": "^2.4.5",
+    "playwright-core": "^1.65.1",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

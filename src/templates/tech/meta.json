@@ -1,0 +1,19 @@
+{
+  "id": "tech",
+  "name": "技术岗",
+  "style": "技术岗（突出项目和技术栈）",
+  "group": "按岗位优化",
+  "fit": "开发 / 算法 / 数据",
+  "description": "深色页眉 + 等宽字体点缀，技术栈以 chip 形式呈现，项目经历自动提到最前，适配合伙人面与技术面。",
+  "singlePage": false,
+  "layout": "single",
+  "asideSections": [],
+  "priority": [
+    "summary",
+    "projects"
+  ],
+  "header": "band",
+  "accent": "#6366f1",
+  "supportsAvatar": false,
+  "order": 5
+}

@@ -1,0 +1,16 @@
+{
+  "id": "academic",
+  "name": "学术 CV",
+  "style": "学术 CV",
+  "group": "风格化",
+  "fit": "科研 / 申博 / 教职",
+  "description": "衬线字体、居中页眉、罗马数字编号模块，行距宽松，可容纳论文、课题与教学经历。",
+  "singlePage": false,
+  "layout": "single",
+  "asideSections": [],
+  "priority": [],
+  "header": "serif",
+  "accent": "#7c2d12",
+  "supportsAvatar": false,
+  "order": 7
+}

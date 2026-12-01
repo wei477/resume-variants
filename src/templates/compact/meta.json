@@ -1,0 +1,20 @@
+{
+  "id": "compact",
+  "name": "紧凑双栏",
+  "style": "紧凑双栏",
+  "group": "带侧栏 / 多栏",
+  "fit": "工作 3 年以上 / 内容较多",
+  "description": "左侧窄栏放技能与证书，正文压缩行距与段距，同样内容能比单栏少占三分之一篇幅。",
+  "singlePage": false,
+  "layout": "aside-left",
+  "asideSections": [
+    "skills",
+    "certificates"
+  ],
+  "priority": [],
+  "header": "left",
+  "accent": "#0f172a",
+  "supportsAvatar": false,
+  "asideWidth": 54,
+  "order": 8
+}

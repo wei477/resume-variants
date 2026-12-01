@@ -1,0 +1,27 @@
+# 依赖与产物
+node_modules/
+dist/
+dist-ssr/
+
+# 本地环境变量
+.env
+.env.local
+.env.*.local
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# 日志与临时文件
+*.log
+npm-debug.log*
+_tmp_*
+*.tsbuildinfo
+
+# 二进制资源：由 assets/ 下的 base64 在构建前还原（npm run assets）
+public/fonts/*.ttf
+public/icons/*.png
+!public/fonts/OFL.txt

@@ -1,0 +1,40 @@
+# NOTICE
+
+本项目（简历分身 / Resume Variants）本体以 MIT 许可证发布，见 LICENSE。
+以下是随仓库分发或运行时依赖的第三方素材与组件，分别遵循各自的许可证。
+
+## 字体
+
+### Noto Sans SC（子集）
+- 文件：`public/fonts/resume-text-cjk.ttf`
+- 用途：仅用于批量导出 PDF 时写入「不可见文字层」，让导出的 PDF 可被检索和解析；不参与页面显示。
+- 来源：Google Noto Fonts（Noto Sans SC 400 Regular）
+- 许可证：SIL Open Font License 1.1（OFL-1.1）
+- 处理：使用 `scripts/build-font-subset.py` 裁剪为 ASCII + GB2312 符号区 + 一级汉字（4541 字形），
+  体积从 11MB 降到约 1.15MB。
+- OFL 要求：不得单独售卖该字体；修改后的子集不得使用保留字体名（Reserved Font Name）「Source」。
+  本子集仅作为本项目的技术组件分发，未使用保留名称对外发布。
+
+字体许可证全文见 `public/fonts/OFL.txt`。
+
+## 运行时依赖（npm）
+
+| 包 | 许可证 | 用途 |
+| --- | --- | --- |
+| react / react-dom | MIT | UI 框架 |
+| zustand | MIT | 状态管理 |
+| react-hook-form | MIT | 表单 |
+| jspdf | MIT | PDF 生成 |
+| jszip | MIT | 批量打包 |
+| html-to-image | MIT | 栅格化兜底路径 |
+| docx | MIT | Word 导出 |
+| tailwindcss | MIT | 样式 |
+| vite | MIT | 构建 |
+
+开发依赖（playwright-core、pdf-parse、fonttools 等）不进入产物。
+
+## 设计素材
+
+- 图标：项目内联 SVG，自行绘制，无第三方图标库。
+- 模板版式：全部原创，未参考或复制任何商业简历模板的具体样式。
+- 示例数据：全部虚构，人名、公司、学校、电话、邮箱均为占位内容（`example.com` 域名、`138-0000-0000`）。

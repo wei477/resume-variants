@@ -1,0 +1,21 @@
+{
+  "id": "sidebar",
+  "name": "左右双栏",
+  "style": "左右双栏（侧栏放技能和联系方式）",
+  "group": "带侧栏 / 多栏",
+  "fit": "技术岗 / 运营岗",
+  "description": "右侧浅色侧栏承载联系方式、技能与证书，主栏专注经历与项目，信息密度高、扫读快。",
+  "singlePage": true,
+  "layout": "aside-right",
+  "asideSections": [
+    "skills",
+    "certificates",
+    "awards"
+  ],
+  "priority": [],
+  "header": "aside",
+  "accent": "#0f766e",
+  "supportsAvatar": true,
+  "asideWidth": 62,
+  "order": 2
+}

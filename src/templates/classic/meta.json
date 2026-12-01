@@ -1,0 +1,16 @@
+{
+  "id": "classic",
+  "name": "经典单栏",
+  "style": "经典单栏",
+  "group": "通用与 ATS 友好",
+  "fit": "通用岗位 / 网申与 ATS",
+  "description": "单列信息流、模块标题带底色短标，机器解析友好。内容多时自然分页，适合绝大多数投递场景。",
+  "singlePage": false,
+  "layout": "single",
+  "asideSections": [],
+  "priority": [],
+  "header": "left",
+  "accent": "#3b5bdb",
+  "supportsAvatar": false,
+  "order": 1
+}

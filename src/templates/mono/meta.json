@@ -1,0 +1,16 @@
+{
+  "id": "mono",
+  "name": "极简黑白",
+  "style": "极简黑白",
+  "group": "通用与 ATS 友好",
+  "fit": "外企 / 咨询 / 金融",
+  "description": "去掉一切装饰色，只用字重、字距与细线分隔，克制而正式，打印和传真都不失真。",
+  "singlePage": true,
+  "layout": "single",
+  "asideSections": [],
+  "priority": [],
+  "header": "left",
+  "accent": "#111111",
+  "supportsAvatar": false,
+  "order": 3
+}

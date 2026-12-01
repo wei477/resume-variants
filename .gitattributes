@@ -1,0 +1,12 @@
+# 统一换行符，避免 Windows / macOS / Linux 之间产生无意义的 diff
+* text=auto eol=lf
+
+# 二进制资源不做换行转换、不做文本 diff
+*.png binary
+*.jpg binary
+*.ttf binary
+*.woff2 binary
+
+# 构建产物不参与语言统计
+dist/** linguist-generated=true
+assets/*.b64 linguist-generated=true

@@ -1,0 +1,39 @@
+name: 提交新模板
+description: 分享一套自己设计的简历模板
+title: "[Template] "
+labels: ["template"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 模板名称
+      placeholder: 例如：极简双栏
+    validations:
+      required: true
+  - type: textarea
+    id: fit
+    attributes:
+      label: 适用场景
+      description: 适合什么岗位、什么阶段的求职者
+    validations:
+      required: true
+  - type: dropdown
+    id: layout
+    attributes:
+      label: 布局
+      options: ["单栏", "右侧栏", "左侧栏"]
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 自检
+      options:
+        - label: 用示例数据导出后，每页严格 A4，无溢出
+          required: true
+        - label: 没有标题孤立在页尾、没有内容被截断
+          required: true
+        - label: 中文正常显示，未使用未授权字体
+          required: true
+        - label: 已附上导出的首页截图
+          required: true
